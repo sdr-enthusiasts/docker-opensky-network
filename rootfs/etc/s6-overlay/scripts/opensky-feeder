@@ -3,4 +3,17 @@
 # shellcheck source=source-stubs/scripts/common
 source /scripts/common
 
+if chk_enabled "${OPENSKY_REQUEST_SERIAL:-false}"; then
+    # Request a serial and stop the container once it has been issued (used by adsb.im).
+    # openskyd registers the serial with the server right after logging it, so give it a moment.
+    "${s6wrap[@]}" /usr/bin/openskyd-dump1090 2>&1 | while IFS= read -r line; do
+        echo "${line}"
+        if [[ "${line}" == *"Got a new serial number"* ]]; then
+            sleep 2
+            /run/s6/basedir/bin/halt
+        fi
+    done
+    exit 0
+fi
+
 exec "${s6wrap[@]}" /usr/bin/openskyd-dump1090

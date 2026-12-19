@@ -187,6 +187,7 @@ There are a series of available environment variables:
 | `BEASTPORT`          | Optional. TCP port number of Mode-S/BEAST provider (dump1090/readsy) | 30005                   |
 | `OPENSKY_USERNAME`   | Required. OpenSky Network Username                                   |                         |
 | `OPENSKY_SERIAL`     | Optional. OpenSky Feeder Serial                                      | Automatically generated |
+| `OPENSKY_REQUEST_SERIAL` | Optional. One-shot: request a new serial, print it and stop the container. Don't combine with a restart policy | `false` |
 | `LAT`                | Required. Latitude of the antenna                                    |                         |
 | `LONG`               | Required. Longitude of the antenna                                   |                         |
 | `ALT`                | Required. Altitude in _metres_                                       |                         |
