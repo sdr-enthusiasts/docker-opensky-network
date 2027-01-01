@@ -40,7 +40,7 @@ jobs:
 
   deploy:
     name: Deploy
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@70ab8012df4f0a4a92469fe97f76319e6eeafc19 # main
     with:
       push_enabled: true
       push_destinations: ghcr.io
